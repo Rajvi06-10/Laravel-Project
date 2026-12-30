@@ -160,10 +160,6 @@
 </div>
 
 {{-- Pagination --}}
-<div class="pager">{{ $bookings->links() }}</div>
-<div class="pager-info">
-    Showing {{ $bookings->firstItem() ?? 0 }}–{{ $bookings->lastItem() ?? 0 }}
-    of {{ $bookings->total() }} bookings
-</div>
+{{ $bookings->links('vendor.pagination.custom') }}
 
 @endsection

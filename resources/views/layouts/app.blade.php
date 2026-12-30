@@ -535,43 +535,73 @@
         .detail-cell.span2 { grid-column: 1 / -1; }
 
         /* ── Pagination ──────────────────────────────────────────── */
-        .pager {
+        .pager-wrap {
+            margin-top: 20px;
+        }
+
+        .pager-inner {
             display: flex;
+            align-items: center;
             justify-content: center;
             gap: 4px;
-            margin-top: 24px;
             flex-wrap: wrap;
         }
 
-        .pager a, .pager span {
-            padding: 7px 13px;
+        .pager-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 12px;
             border: 1.5px solid var(--grey-200);
             border-radius: var(--radius-sm);
             text-decoration: none;
             font-size: .85rem;
             font-weight: 600;
-            color: var(--teal-dark);
+            color: var(--navy);
             background: var(--white);
             transition: all .15s;
+            cursor: pointer;
+            line-height: 1;
+            white-space: nowrap;
         }
 
-        .pager a:hover { background: var(--teal-pale); border-color: var(--teal); }
-
-        .pager .active span {
-            background: var(--navy);
-            color: var(--white);
-            border-color: var(--navy);
+        .pager-btn:hover {
+            background: var(--teal-pale);
+            border-color: var(--teal);
+            color: var(--teal-dark);
         }
 
-        .pager .disabled span {
+        .pager-active {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+        }
+
+        .pager-disabled {
             color: var(--grey-400);
             background: var(--grey-50);
             cursor: default;
         }
 
+        .pager-disabled:hover {
+            background: var(--grey-50);
+            border-color: var(--grey-200);
+            color: var(--grey-400);
+        }
+
+        .pager-dots {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: default;
+            padding: 0 4px;
+        }
+
         .pager-info {
             text-align: center;
-            margin-top: 10px;
+            margin-top: 8px;
             font-size: .82rem;
             color: var(--text-muted);
         }
