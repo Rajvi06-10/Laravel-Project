@@ -200,10 +200,10 @@
         }
 
         /* text on dark bg */
-        .page-head h1       { color: #e8f0f8; }
-        .page-head .subtitle{ color: #8aaac4; }
-        .back               { color: var(--teal-light); }
-        .back:hover         { color: var(--white); }
+        .page-head h1       { color: #ffffff; }
+        .page-head .subtitle{ color: #a8c4d8; }
+        .back               { color: #85C79A; }
+        .back:hover         { color: #ffffff; }
         .pager-info         { color: #8aaac4; }
 
         /* ── Page header ─────────────────────────────────────────── */
