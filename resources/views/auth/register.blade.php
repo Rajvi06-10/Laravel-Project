@@ -249,6 +249,24 @@
     </style>
 </head>
 <body>
+    <script>
+    (function(){
+        document.addEventListener('DOMContentLoaded',function(){
+            document.body.style.opacity='0';
+            document.body.style.transition='opacity .22s ease';
+            requestAnimationFrame(function(){ document.body.style.opacity='1'; });
+        });
+        document.addEventListener('click',function(e){
+            var a=e.target.closest('a[href]');
+            if(!a) return;
+            var href=a.getAttribute('href');
+            if(!href||href.startsWith('#')||href.startsWith('mailto')||a.target==='_blank') return;
+            e.preventDefault();
+            document.body.style.opacity='0';
+            setTimeout(function(){ window.location.href=href; },200);
+        });
+    })();
+    </script>
 
     <div class="panel-left">
         <div class="content">

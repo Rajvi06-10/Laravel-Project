@@ -42,6 +42,8 @@
         /* ── Reset ───────────────────────────────────────────────── */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+        html, body { width: 100%; }
+
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background: var(--lime);
@@ -52,6 +54,16 @@
             flex-direction: column;
         }
 
+        /* ── Page fade transition ─────────────────────────────────── */
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-content {
+            animation: pageFadeIn .22s ease both;
+        }
+
         /* ── Navbar ──────────────────────────────────────────────── */
         .navbar {
             background: var(--navy);
@@ -59,12 +71,12 @@
             position: sticky;
             top: 0;
             z-index: 200;
+            width: 100%;
         }
 
         .navbar-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 28px;
+            width: 100%;
+            padding: 0 32px;
             height: 62px;
             display: flex;
             align-items: center;
@@ -182,10 +194,8 @@
         /* ── Page wrapper ────────────────────────────────────────── */
         .page {
             flex: 1;
-            max-width: 1200px;
-            margin: 0 auto;
             width: 100%;
-            padding: 32px 28px;
+            padding: 28px 32px;
         }
 
         /* ── Page header ─────────────────────────────────────────── */
@@ -655,7 +665,7 @@
 
         @media (max-width: 680px) {
             .navbar-inner { padding: 0 16px; }
-            .page { padding: 20px 16px; }
+            .page { padding: 16px; }
             .form-grid { grid-template-columns: 1fr; }
             .detail-grid { grid-template-columns: 1fr; }
             .stats-row { grid-template-columns: 1fr 1fr; }
@@ -705,7 +715,9 @@
         <div class="alert alert-error">&#9888; {{ session('error') }}</div>
     @endif
 
-    @yield('content')
+    <div class="page-content">
+        @yield('content')
+    </div>
 </main>
 
 <footer class="footer">
@@ -713,5 +725,34 @@
 </footer>
 
 @yield('scripts')
+
+<script>
+/* Smooth page-exit fade before navigating away */
+(function () {
+    var style = document.createElement('style');
+    style.textContent = '.page-leaving { animation: pageFadeOut .18s ease forwards; } @keyframes pageFadeOut { to { opacity:0; transform:translateY(-5px); } }';
+    document.head.appendChild(style);
+
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href');
+        // Skip external, hash, mailto, javascript links
+        if (!href || href.startsWith('#') || href.startsWith('mailto') || href.startsWith('javascript') || a.target === '_blank') return;
+        // Skip same-page anchors
+        if (href === window.location.href) return;
+
+        e.preventDefault();
+        var dest = href;
+        var content = document.querySelector('.page-content');
+        if (content) {
+            content.classList.add('page-leaving');
+            setTimeout(function () { window.location.href = dest; }, 160);
+        } else {
+            window.location.href = dest;
+        }
+    });
+})();
+</script>
 </body>
 </html>
