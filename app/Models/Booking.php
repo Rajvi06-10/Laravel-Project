@@ -18,6 +18,7 @@ class Booking extends Model
     protected $fillable = [
         'student_name',
         'student_id',
+        'booker_type',
         'lab_name',
         'computer_number',
         'booking_date',

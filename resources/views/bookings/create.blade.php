@@ -24,20 +24,31 @@
 
             <div class="form-grid" style="margin-bottom:20px">
                 <div class="form-group">
-                    <label for="student_name">Student Name <span class="req">*</span></label>
+                    <label for="booker_type">Booker Type <span class="req">*</span></label>
+                    <select id="booker_type" name="booker_type" class="form-control" required>
+                        <option value="">— Select type —</option>
+                        <option value="Student" {{ old('booker_type') === 'Student' ? 'selected' : '' }}>Student</option>
+                        <option value="Faculty" {{ old('booker_type') === 'Faculty' ? 'selected' : '' }}>Faculty</option>
+                    </select>
+                    @error('booker_type')<div class="form-error">{{ $message }}</div>@enderror
+                </div>
+                <div class="form-group">
+                    <label for="student_id">ID / Staff No. <span class="req">*</span></label>
+                    <input type="text" id="student_id" name="student_id"
+                           class="form-control" value="{{ old('student_id') }}"
+                           required placeholder="e.g. STU-10231 or FAC-002">
+                    @error('student_id')<div class="form-error">{{ $message }}</div>@enderror
+                </div>
+            </div>
+
+            <div class="form-grid" style="margin-bottom:20px">
+                <div class="form-group">
+                    <label for="student_name">Full Name <span class="req">*</span></label>
                     <input type="text" id="student_name" name="student_name"
                            class="form-control" value="{{ old('student_name') }}"
                            required placeholder="e.g. Aarav Sharma">
                     @error('student_name')<div class="form-error">{{ $message }}</div>@enderror
                 </div>
-                <div class="form-group">
-                    <label for="student_id">Student ID <span class="req">*</span></label>
-                    <input type="text" id="student_id" name="student_id"
-                           class="form-control" value="{{ old('student_id') }}"
-                           required placeholder="e.g. STU-10231">
-                    @error('student_id')<div class="form-error">{{ $message }}</div>@enderror
-                </div>
-            </div>
 
             <div class="form-grid" style="margin-bottom:20px">
                 <div class="form-group">

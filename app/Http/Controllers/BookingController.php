@@ -24,7 +24,12 @@ class BookingController extends Controller
             $query->where('lab_name', $request->lab);
         }
 
-        // Search by student name or student ID
+        // Filter by booker type
+        if ($request->filled('type')) {
+            $query->where('booker_type', $request->type);
+        }
+
+        // Search by name, ID or PC
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
@@ -67,8 +72,9 @@ class BookingController extends Controller
     {
         $validated = $request->validate([
             'student_name' => ['required', 'string', 'max:100'],
-            'student_id' => ['required', 'string', 'max:30'],
-            'lab_name' => ['required', 'string'],
+            'student_id'   => ['required', 'string', 'max:30'],
+            'booker_type'  => ['required', 'in:Student,Faculty'],
+            'lab_name'     => ['required', 'string'],
             'computer_number' => ['required', 'string', 'max:20'],
             'booking_date' => ['required', 'date'],
             'start_time' => ['required', 'date_format:H:i'],
@@ -115,8 +121,9 @@ class BookingController extends Controller
     {
         $validated = $request->validate([
             'student_name' => ['required', 'string', 'max:100'],
-            'student_id' => ['required', 'string', 'max:30'],
-            'lab_name' => ['required', 'string'],
+            'student_id'   => ['required', 'string', 'max:30'],
+            'booker_type'  => ['required', 'in:Student,Faculty'],
+            'lab_name'     => ['required', 'string'],
             'computer_number' => ['required', 'string', 'max:20'],
             'booking_date' => ['required', 'date'],
             'start_time' => ['required', 'date_format:H:i'],

@@ -365,11 +365,11 @@
         }
 
         .filter-group label {
-            font-size: .75rem;
+            font-size: .8rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .4px;
-            color: #8aaac4;
+            color: #c8daea;
         }
 
         .filter-group input,
@@ -396,6 +396,13 @@
         }
 
         .filter-actions { display: flex; gap: 8px; align-items: flex-end; }
+
+        .btn-clear {
+            background: transparent;
+            color: #c8daea;
+            border: 1.5px solid #2f4460;
+        }
+        .btn-clear:hover { background: #2f4460; color: var(--white); }
 
         /* ── Table ───────────────────────────────────────────────── */
         .table-wrap { overflow-x: auto; }
@@ -444,6 +451,8 @@
         .badge-approved { background: var(--mint-pale);    color: #2a7a48; }
         .badge-rejected { background: var(--danger-pale);  color: var(--danger); }
         .badge-completed{ background: var(--teal-pale);    color: var(--teal-dark); }
+        .badge-student  { background: rgba(78,141,156,.2); color: var(--teal-light); }
+        .badge-faculty  { background: rgba(133,199,154,.2);color: var(--mint); }
 
         /* ── Action icons ────────────────────────────────────────── */
         .row-actions { display: flex; gap: 6px; }
