@@ -16,6 +16,7 @@
             --mint-pale:  #d4f0de;
             --lime:       #EDF7BD;
             --white:      #ffffff;
+            --bg:         #f4f7fa;
             --grey-50:    #f8f9fa;
             --grey-200:   #e9ecef;
             --grey-600:   #6c757d;
@@ -120,7 +121,7 @@
         }
 
         .panel-right {
-            background: var(--lime);
+            background: var(--bg);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -243,7 +244,7 @@
         @media (max-width: 720px) {
             body { grid-template-columns: 1fr; }
             .panel-left { display: none; }
-            .panel-right { background: var(--white); }
+            .panel-right { background: var(--bg); }
             .form-row { grid-template-columns: 1fr; }
         }
     </style>

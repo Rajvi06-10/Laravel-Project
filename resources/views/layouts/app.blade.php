@@ -17,8 +17,8 @@
             --mint:        #85C79A;
             --mint-dark:   #65a87c;
             --mint-pale:   #d4f0de;
-            --lime:        #EDF7BD;
-            --lime-dark:   #d8eda0;
+            --bg:          #f4f7fa;
+            --bg-dark:     #e8edf3;
             --white:       #ffffff;
             --grey-50:     #f8f9fa;
             --grey-100:    #f1f3f5;
@@ -46,7 +46,7 @@
 
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: var(--lime);
+            background: var(--bg);
             color: var(--text);
             line-height: 1.6;
             min-height: 100vh;

@@ -16,6 +16,7 @@
             --lime:       #EDF7BD;
             --lime-dark:  #d8eda0;
             --white:      #ffffff;
+            --bg:         #f4f7fa;
             --grey-50:    #f8f9fa;
             --grey-200:   #e9ecef;
             --grey-400:   #ced4da;
@@ -116,7 +117,7 @@
 
         /* Right panel */
         .panel-right {
-            background: var(--lime);
+            background: var(--bg);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -255,7 +256,7 @@
         @media (max-width: 720px) {
             body { grid-template-columns: 1fr; }
             .panel-left { display: none; }
-            .panel-right { background: var(--white); }
+            .panel-right { background: var(--bg); }
         }
     </style>
 </head>
