@@ -17,8 +17,8 @@
             --mint:        #85C79A;
             --mint-dark:   #65a87c;
             --mint-pale:   #d4f0de;
-            --bg:          #f4f7fa;
-            --bg-dark:     #e8edf3;
+            --bg:          #1b2838;
+            --bg-dark:     #131c27;
             --white:       #ffffff;
             --grey-50:     #f8f9fa;
             --grey-100:    #f1f3f5;
@@ -196,7 +196,15 @@
             flex: 1;
             width: 100%;
             padding: 28px 32px;
+            background: var(--bg);
         }
+
+        /* text on dark bg */
+        .page-head h1       { color: #e8f0f8; }
+        .page-head .subtitle{ color: #8aaac4; }
+        .back               { color: var(--teal-light); }
+        .back:hover         { color: var(--white); }
+        .pager-info         { color: #8aaac4; }
 
         /* ── Page header ─────────────────────────────────────────── */
         .page-head {
@@ -337,8 +345,8 @@
 
         /* ── Filter bar ──────────────────────────────────────────── */
         .filter-bar {
-            background: var(--white);
-            border: 1px solid var(--grey-200);
+            background: #243447;
+            border: 1px solid #2f4460;
             border-radius: var(--radius);
             padding: 16px 20px;
             margin-bottom: 20px;
@@ -361,29 +369,30 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .4px;
-            color: var(--text-muted);
+            color: #8aaac4;
         }
 
         .filter-group input,
         .filter-group select {
             padding: 8px 12px;
-            border: 1.5px solid var(--grey-200);
+            border: 1.5px solid #2f4460;
             border-radius: var(--radius-sm);
             font-size: .88rem;
-            color: var(--text);
-            background: var(--grey-50);
+            color: #e0eaf4;
+            background: #1b2f45;
             font-family: inherit;
             transition: border-color .15s;
             min-width: 150px;
         }
 
-        .filter-group input { min-width: 200px; }
+        .filter-group input    { min-width: 200px; }
+        .filter-group select option { background: #1b2838; }
 
         .filter-group input:focus,
         .filter-group select:focus {
             outline: none;
             border-color: var(--teal);
-            background: var(--white);
+            background: #1f3450;
         }
 
         .filter-actions { display: flex; gap: 8px; align-items: flex-end; }
@@ -640,8 +649,8 @@
         }
 
         .stat-card {
-            background: var(--white);
-            border: 1px solid var(--grey-200);
+            background: #243447;
+            border: 1px solid #2f4460;
             border-radius: var(--radius);
             padding: 18px 20px;
             box-shadow: var(--shadow-sm);
@@ -661,28 +670,27 @@
             flex-shrink: 0;
         }
 
-        .stat-icon.navy  { background: rgba(18,52,88,.1);  color: var(--navy); }
-        .stat-icon.teal  { background: var(--teal-pale);   color: var(--teal-dark); }
-        .stat-icon.mint  { background: var(--mint-pale);   color: var(--mint-dark); }
-        .stat-icon.warn  { background: var(--warning-pale);color: var(--warning); }
+        .stat-icon.navy  { background: rgba(78,141,156,.2);  color: var(--teal-light); }
+        .stat-icon.teal  { background: rgba(78,141,156,.2);  color: var(--teal-light); }
+        .stat-icon.mint  { background: rgba(133,199,154,.2); color: var(--mint); }
+        .stat-icon.warn  { background: rgba(196,125,0,.2);   color: #f0a832; }
 
         .stat-info .stat-num {
             font-size: 1.5rem;
             font-weight: 800;
-            color: var(--navy);
+            color: #e8f0f8;
             line-height: 1;
         }
 
         .stat-info .stat-label {
             font-size: .78rem;
-            color: var(--text-muted);
+            color: #8aaac4;
             margin-top: 3px;
         }
 
-        /* ── Footer ──────────────────────────────────────────────── */
         .footer {
-            background: var(--navy);
-            color: rgba(255,255,255,.5);
+            background: #131c27;
+            color: rgba(255,255,255,.35);
             text-align: center;
             padding: 16px;
             font-size: .82rem;

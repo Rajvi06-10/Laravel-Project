@@ -16,7 +16,7 @@
             --mint-pale:  #d4f0de;
             --lime:       #EDF7BD;
             --white:      #ffffff;
-            --bg:         #f4f7fa;
+            --bg:         #1b2838;
             --grey-50:    #f8f9fa;
             --grey-200:   #e9ecef;
             --grey-600:   #6c757d;
