@@ -610,6 +610,57 @@
             color: var(--brown-dark);
         }
 
+        /* Navbar user pill */
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255,255,255,0.12);
+            color: var(--beige-lightest);
+            padding: 5px 12px 5px 8px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .user-pill .avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--brown-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--white);
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .btn-logout {
+            background: rgba(255,255,255,0.15);
+            color: var(--beige-lightest);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 6px 13px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .navbar-container {
@@ -625,12 +676,15 @@
             }
 
             .detail-grid {
+                grid-column: 1;
                 grid-template-columns: 1fr;
             }
 
             .main-content {
                 padding: 20px 14px;
             }
+
+            .user-pill span.name { display: none; }
         }
     </style>
 </head>
@@ -641,9 +695,22 @@
                 <span class="logo-icon">&#128187;</span>
                 Computer Lab Booking
             </a>
-            <div class="navbar-links">
-                <a href="{{ route('bookings.index') }}" class="{{ request()->routeIs('bookings.index') ? 'active' : '' }}">Bookings</a>
-                <a href="{{ route('bookings.create') }}" class="btn-add {{ request()->routeIs('bookings.create') ? 'active' : '' }}">+ New Booking</a>
+            <div class="navbar-links navbar-user">
+                @auth
+                    <a href="{{ route('bookings.index') }}" class="{{ request()->routeIs('bookings.index') ? 'active' : '' }}">Bookings</a>
+                    <a href="{{ route('bookings.create') }}" class="btn-add {{ request()->routeIs('bookings.create') ? 'active' : '' }}">+ New Booking</a>
+                    <div class="user-pill">
+                        <span class="avatar">{{ mb_substr(Auth::user()->name, 0, 1) }}</span>
+                        <span class="name">{{ Auth::user()->name }}</span>
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}" style="margin:0;">
+                        @csrf
+                        <button type="submit" class="btn-logout">Logout</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}">Login</a>
+                    <a href="{{ route('register') }}" class="btn-add">Register</a>
+                @endauth
             </div>
         </div>
     </nav>
