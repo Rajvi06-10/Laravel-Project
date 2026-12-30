@@ -1,0 +1,11 @@
+
+Warning: Module "openssl" is already loaded in Unknown on line 0
+  PHP Warning:  Module "openssl" is already loaded in Unknown on line 0
+
+   INFO  Server running on [http://127.0.0.1:8004].  
+
+  Press Ctrl+C to stop the server
+
+  2026-12-30 10:12:00 /login ........................................... ~ 1s
+  2026-12-30 10:12:02 /register .................................. ~ 507.90ms
+  2026-12-30 10:12:02 /bookings .................................... ~ 0.89ms
